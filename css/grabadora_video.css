@@ -1,0 +1,62 @@
+.recorder {
+    width: 60%;
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(65, 65, 65, 0.098);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+video {
+    width: 50%;
+    height: auto;
+    margin: 0;
+    border-radius: 8px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+
+/*-----------------------MEDIAS QUERY----------------------------*/
+
+@media screen and (max-width: 1000px) {
+    .recorder {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 690px) {
+    .recorder {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 440px) {
+    video {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 300px) {
+    video {
+        width: 100%;
+    }
+
+    .recorder {
+        padding: 25px;
+    }
+
+    .controls {
+        gap: 30px;
+    }
+}

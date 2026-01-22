@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script
+            src="https://kit.fontawesome.com/96abc3538c.js"
+            crossorigin="anonymous"></script>
+        <title>Grabadora de Audio</title>
+        <link rel="stylesheet" href="css/grabadora_audio.css" />
+        <link rel="stylesheet" href="css/style_comun.css" />
+    </head>
+    <body>
+        <header>
+            <p class="header_p">Logo</p>
+        </header>
+
+        <main>
+            <div class="container_media">
+                <div class="img">
+                    <img src="assets/img.webp" alt="Imagen niño cantando" />
+                </div>
+
+                <div class="recorder" data-recorder="audio">
+                    <p class="title" id="title">
+                        Haga clic en el botón para comenzar a grabar...
+                    </p>
+
+                    <audio
+                        id="audio-player"
+                        controls
+                        style="display: none"></audio>
+
+                    <div class="controls">
+
+                        <!-- START -->
+                        <div class="option" data-action="start">
+                            <div class="icon">
+                                <i class="fa-solid fa-microphone"></i>
+                            </div>
+                            <button>Grabar</button>
+                        </div>
+
+                        <!-- PAUSE -->
+                        <div
+                            class="option"
+                            data-action="pause"
+                            style="display: none">
+                            <div class="icon pause-icon">
+                                <i class="fa-solid fa-pause"></i>
+                            </div>
+                            <div class="icon resume-icon" style="display: none">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <button>Pause</button>
+                        </div>
+
+                        <!-- STOP -->
+                        <div
+                            class="option"
+                            data-action="stop"
+                            style="display: none">
+                            <div class="icon">
+                                <i class="fa-solid fa-stop"></i>
+                            </div>
+                            <button>Stop</button>
+                        </div>
+
+                        <!-- DELETE -->
+                        <div
+                            class="option"
+                            data-action="delete"
+                            style="display: none">
+                            <div class="icon">
+                                <i class="fa-solid fa-trash"></i>
+                            </div>
+                            <button>Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer></footer>
+        <script src="js/logica_grabadoras.js"></script>
+    </body>
+</html>

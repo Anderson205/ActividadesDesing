@@ -1,0 +1,192 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    display: grid;
+    grid-template:
+        "header header header" 85px
+        "aside main side" 1fr
+        "footer footer footer" 40px / 12% 1fr 12%;
+    background: url(../assets/bg_5_mejora.webp) center / cover no-repeat;
+}
+
+/*--------------------------HEADER--------------------------------*/
+
+header {
+    grid-area: header;
+    background: url(../assets/bg.webp) top / cover no-repeat;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.header_p {
+    color: #fff;
+    font-weight: bold;
+    font-size: 25px;
+}
+
+/*---------------------------MAIN--------------------------------*/
+
+main {
+    grid-area: main;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 40px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    text-shadow: 2px 2px 2px #b0b0b0;
+}
+
+.enlaces {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    gap: 20px;
+}
+
+.enlace {
+    padding: 90px 100px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bolder;
+    border-radius: 12px;
+    font-size: 26px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: center;
+
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        letter-spacing 0.4s ease;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.7),
+        0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+.enlace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: transform 0.7s ease;
+    z-index: -1;
+}
+
+.enlace:nth-of-type(1)::after {
+    background:
+        linear-gradient(170deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.9)),
+        url(../assets/bg_audio.webp) center / cover no-repeat;
+}
+
+.enlace:nth-of-type(2)::after {
+    background:
+        linear-gradient(170deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.9)),
+        url(../assets/bg_video.webp) center / cover no-repeat;
+}
+
+.enlace:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 10px 40px rgba(95, 95, 95, 0.45),
+        0 0 25px rgba(255, 255, 255, 0.15);
+
+    letter-spacing: 1px;
+}
+
+.enlace:hover::after {
+    transform: scale(1.25) rotate(5deg);
+}
+
+/*--------------------------FOOTER--------------------------------*/
+
+footer {
+    grid-area: footer;
+    background: url(../assets/bg.webp) center / cover no-repeat;
+}
+
+/* MEDIAS QUERY */
+
+@media screen and (max-width: 970px) {
+    body {
+        grid-template:
+            "header header header" 85px
+            "aside main side" 1fr
+            "footer footer footer" 40px / 5% 1fr 5%;
+    }
+
+    .enlace {
+        padding: 50px 50px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    body {
+        grid-template:
+            "header header header" 60px
+            "aside main side" 1fr
+            "footer footer footer" 30px / 5% 1fr 5%;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .enlaces {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .enlace {
+        padding: 60px 50px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    header {
+        padding: 0 20px;
+    }
+}
+
+@media screen and (max-width: 415px) {
+    section {
+        gap: 25px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .enlace {
+        font-size: 18px;
+    }
+}
